@@ -6,6 +6,7 @@ public class EnemyCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            Debug.Log("Enemy collided with: " + collision.gameObject.name);
             GameOverManager.Instance.TriggerGameOver();
         }
     }
