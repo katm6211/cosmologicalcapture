@@ -32,6 +32,7 @@ public class PlayerCam : MonoBehaviour
     }
     private void Update()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused) return; // checking if the game is paused, if so, don't update the camera
         // get mouse input
         Vector2 delta = Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero;
         float mouseX = delta.x * sensX * 0.02f;
