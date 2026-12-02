@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+/*using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine;
 
@@ -221,4 +221,4 @@ public class MazeGenerator : MonoBehaviour
                 Instantiate(Pick(pillarVariants), p, Quaternion.Euler(0, 90 * Random.Range(0, 4), 0), transform);
             }
     }
-}
+} */

@@ -5,18 +5,20 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     #region Public Member Variables 
-    public GameObject playerPrefab;
+    /*
     public GameObject dualStairsPrefab;
     public GameObject pillarPrefab;
     public GameObject moreStairsPrefab;
     public GameObject wallPrefab;
     public GameObject domePrefab;
-    public MoveCamera moveCam;
-    public PlayerCam playerCam;
-    public MazeGenerator maze;
+    public MazeGenerator maze; */
     public GameObject enemyPrefab;
+    public PlayerCam playerCam;
+    public MoveCamera moveCam;
+    public GameObject playerPrefab;
 
     public Transform spawnPoint;
+    public Transform enemySpawnPoint;   // empty GameObject place where the enemy should start
     // public FollowCamera followCam;     // Main Camera
     public float respawnDelay = 1.5f;
     #endregion
@@ -34,18 +36,18 @@ public class Spawner : MonoBehaviour
     public static Spawner Instance { get; internal set; }
     #endregion
 
+
     void Start()
     {
-        SpawnSceneObjects();
-        Vector3 start = maze.Generate(spawnPoint.position);
-        spawnPoint.position = start + Vector3.up * 1f;   // player spawns in the first cell
-        StartCoroutine(BuildNavmeshAndSpawnEnemy());
+        SpawnPlayer();
+        SpawnEnemy();
     }
-    System.Collections.IEnumerator BuildNavmeshAndSpawnEnemy()
+
+    /*System.Collections.IEnumerator BuildNavmeshAndSpawnEnemy()
     {
         // Wait one frame and then build the navigation mesh for the surface before spawning enemy
         yield return null;
-        maze.surface.BuildNavMesh();
+       // maze.surface.BuildNavMesh();
 
         yield return null; // Wait one frame for walls to show up before Instantiating enemy to chase it 
                            // Pick a spot far from the player. Here it's a random point on the NavMesh.
@@ -55,24 +57,47 @@ public class Spawner : MonoBehaviour
 
         enemy = Instantiate(enemyPrefab, p, Quaternion.identity);
         enemy.GetComponent<Seeker>().target = player.transform;
+    }*/
+    void SpawnPlayer()
+    {
+        player = Instantiate(playerPrefab, spawnPoint.position, spawnPoint.rotation);
+        moveCam.cameraPosition = player.transform.Find("CameraPos");
+        playerCam.orientation = player.transform.Find("Orientation");
+
+        // If the enemy already exists (respawn), point it at the new player
+        if (enemy != null)
+            enemy.GetComponent<Seeker>().target = player.transform;
+
+        respawning = false;
     }
+
+    void SpawnEnemy()
+    {
+        Vector3 p = enemySpawnPoint.position;
+        if (UnityEngine.AI.NavMesh.SamplePosition(p, out var hit, 30f, UnityEngine.AI.NavMesh.AllAreas))
+            p = hit.position;
+
+        enemy = Instantiate(enemyPrefab, p, Quaternion.identity);
+        enemy.GetComponent<Seeker>().target = player.transform;
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
-    public void SpawnSceneObjects()
+   /* public void SpawnSceneObjects()
     {
         // Instantiate the player
         player = Instantiate(playerPrefab, spawnPoint.position, spawnPoint.rotation);
         moveCam.cameraPosition = player.transform.Find("CameraPos");
         playerCam.orientation = player.transform.Find("Orientation");
 
-        respawning = false;
+       // respawning = false;
 
         // Instantiate dome prefab at random positions around the spawn point
-        /* for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 10; i++)
         {
             GameObject dome = Instantiate(domePrefab, spawnPoint.position + new Vector3(Random.Range(-rangeX, rangeX), 0, Random.Range(-rangeZ, rangeZ)), spawnPoint.rotation);
             dome.transform.localScale = domePrefab.transform.localScale * Random.Range(0.4f, 0.8f); // Randomly scale the dome
@@ -95,7 +120,7 @@ public class Spawner : MonoBehaviour
         // reconnect the scene references a prefab can't store
         /* followCam.target = player.transform;
          player.GetComponent<PlayerController>().cam = followCam.transform;
-         player.GetComponent<RagdollToggle>().followCam = followCam; */
+         player.GetComponent<RagdollToggle>().followCam = followCam; 
 
         respawning = false;
     }
@@ -134,7 +159,8 @@ public class Spawner : MonoBehaviour
         Flower.flowersPlanted.Remove(flower); // Remove the flower from the planted set
         flower.SetActive(false);
         Flower.flowersAvailableForPlanting.Enqueue(flower);
-    } */
+    } 
     #endregion
+    */
+    }
 
-}
