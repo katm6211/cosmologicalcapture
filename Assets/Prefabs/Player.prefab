@@ -78,11 +78,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   groundDrag: 5
   moveSpeed: 15
+<<<<<<< Updated upstream
   playerHeight: 4
   whatIsGround:
     serializedVersion: 2
     m_Bits: 4294967295
   jumpForce: 24
+=======
+  playerHeight: 2
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  jumpForce: 12
+>>>>>>> Stashed changes
   jumpCooldown: 0.25
   airMultiplier: 0.4
   jumpKey: 1
