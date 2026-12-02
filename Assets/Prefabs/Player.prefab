@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c514d26766fb5c24fbf59b1d31f7a1cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TelescopePlacer
-  telescopePrefab: {fileID: 919132149155446097, guid: f412298914484d94a92f2d9faea7a8a1, type: 3}
+  telescopePrefab: {fileID: 919132149155446097, guid: 84e15aeb6a0177f4c96565188d5bfa46, type: 3}
   cameraTransform: {fileID: 0}
   placeDistance: 4
   placeKey: 106
