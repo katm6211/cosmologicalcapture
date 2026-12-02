@@ -681,18 +681,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeGenerator
   wallVariants:
-  - prefab: {fileID: 7460576536783051957, guid: 8b54818ed96ce46b698dd710a8d196ae, type: 3}
-    weight: 0
+  - {prefab: {fileID: 7460576536783051957, guid: 8b54818ed96ce46b698dd710a8d196ae, type: 3}, weight: 0}
   pillarVariants:
-  - prefab: {fileID: 919132149155446097, guid: 147ea517b85b149e180d52880cf6991e, type: 3}
-    weight: 0
+  - {prefab: {fileID: 919132149155446097, guid: 147ea517b85b149e180d52880cf6991e, type: 3}, weight: 0}
   floorVariants:
-  - prefab: {fileID: 2035182558}
-    weight: 0
+  - {prefab: {fileID: 2035182558}, weight: 0}
   pillarChance: 0.7
   mirror: 1
   seed: 0
   surface: {fileID: 320290512}
+  limitX: 0
   goalPrefab: {fileID: 919132149155446097, guid: 43468378595a343e2bf631249dc09233, type: 3}
   deadEndPrefabs:
   - {fileID: 919132149155446097, guid: ca4b84cb27ebb410fba0b160a7ac67be, type: 3}
@@ -1235,6 +1233,7 @@ GameObject:
   - component: {fileID: 991918625}
   - component: {fileID: 991918624}
   - component: {fileID: 991918626}
+  - component: {fileID: 991918627}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1254,17 +1253,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dece636316e37459085620e3a11244c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  playerPrefab: {fileID: 2338267084142167290, guid: c44cb540c04c542259107e2aaa4efaf8, type: 3}
-  dualStairsPrefab: {fileID: 7896041678978288560, guid: 77004f769a9784ac491efd89cc3d8eda, type: 3}
-  pillarPrefab: {fileID: 8073768053764670693, guid: a01200e1193874fb38a34b4f01a63354, type: 3}
-  moreStairsPrefab: {fileID: 1702441414039696223, guid: de38c7d3cdcf24b94960ec63af1eb4e8, type: 3}
-  wallPrefab: {fileID: 7460576536783051957, guid: 8b54818ed96ce46b698dd710a8d196ae, type: 3}
-  domePrefab: {fileID: 6245680858842857439, guid: 658c95e1f58dd45e68f3c2a8938306e0, type: 3}
-  moveCam: {fileID: 1560028332}
-  playerCam: {fileID: 330585548}
-  maze: {fileID: 353418919}
   enemyPrefab: {fileID: 5780111232376881035, guid: 4db8ed168d3dd4f539407c0790fe4ac9, type: 3}
+  playerCam: {fileID: 330585548}
+  moveCam: {fileID: 1560028332}
+  playerPrefab: {fileID: 2338267084142167290, guid: c44cb540c04c542259107e2aaa4efaf8, type: 3}
   spawnPoint: {fileID: 617439425}
+  enemySpawnPoint: {fileID: 0}
   respawnDelay: 1.5
 --- !u!4 &991918625
 Transform:
@@ -1296,6 +1290,26 @@ MonoBehaviour:
   gameOverPanel: {fileID: 1652284131}
   mainMenuScene: Main Menu Scene
   disableOnGameOver: []
+--- !u!114 &991918627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991918623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c514d26766fb5c24fbf59b1d31f7a1cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TelescopePlacer
+  telescopePrefab: {fileID: 4382139937628656601, guid: aa18cbf754a5e224697776a4fb955559, type: 3}
+  cameraTransform: {fileID: 0}
+  placeDistance: 4
+  placeKey: 106
+  placeableSurfaces:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  cooldown: 0.25
 --- !u!1 &1150501751
 GameObject:
   m_ObjectHideFlags: 0
