@@ -698,7 +698,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: 07a5894b8b2d4574397d5c569c26f7e0, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &320290513
 Transform:
@@ -712,7 +712,8 @@ Transform:
   m_LocalPosition: {x: 0.34976, y: 0.24483, z: 0.34976}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1372115266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &328079130
@@ -1006,64 +1007,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c921cc10d2df5f4dbd7026447652e0a, type: 3}
---- !u!1 &353418918
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 353418920}
-  - component: {fileID: 353418919}
-  m_Layer: 0
-  m_Name: MazeGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &353418919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 353418918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87e2280896f874deb9bf60b63e84e465, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MazeGenerator
-  wallVariants: []
-  pillarVariants: []
-  floorVariants: []
-  pillarChance: 0.7
-  mirror: 1
-  seed: 0
-  surface: {fileID: 0}
-  goalPrefab: {fileID: 0}
-  deadEndPrefabs: []
-  width: 15
-  height: 15
-  cellSize: 6
-  deadEndChance: 0.6
-  braidChance: 0.08
---- !u!4 &353418920
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 353418918}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.41715, y: 0, z: 2.12536}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2041,17 +1984,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dece636316e37459085620e3a11244c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  playerPrefab: {fileID: 2338267084142167290, guid: c44cb540c04c542259107e2aaa4efaf8, type: 3}
-  dualStairsPrefab: {fileID: 0}
-  pillarPrefab: {fileID: 0}
-  moreStairsPrefab: {fileID: 0}
-  wallPrefab: {fileID: 0}
-  domePrefab: {fileID: 0}
-  moveCam: {fileID: 1560028332}
-  playerCam: {fileID: 330585548}
-  maze: {fileID: 0}
   enemyPrefab: {fileID: 5780111232376881035, guid: 4db8ed168d3dd4f539407c0790fe4ac9, type: 3}
+  playerCam: {fileID: 330585548}
+  moveCam: {fileID: 1560028332}
+  playerPrefab: {fileID: 2338267084142167290, guid: c44cb540c04c542259107e2aaa4efaf8, type: 3}
   spawnPoint: {fileID: 617439425}
+  enemySpawnPoint: {fileID: 1590743409}
   respawnDelay: 1.5
 --- !u!4 &991918625
 Transform:
@@ -2095,7 +2033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c514d26766fb5c24fbf59b1d31f7a1cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TelescopePlacer
-  telescopePrefab: {fileID: 4382139937628656601, guid: aa18cbf754a5e224697776a4fb955559, type: 3}
+  telescopePrefab: {fileID: 919132149155446097, guid: 7360138b918a8674aa196142a7cf69e0, type: 3}
   cameraTransform: {fileID: 0}
   placeDistance: 4
   placeKey: 106
@@ -2621,9 +2559,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1372115265}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -41, y: 20, z: 131}
-  m_LocalScale: {x: 100.00004, y: 100, z: 100.00004}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -41.34976, y: 19.26, z: 130.65024}
+  m_LocalScale: {x: 100.000046, y: 100, z: 100.000046}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 486727960}
@@ -2646,7 +2584,7 @@ Transform:
   - {fileID: 915189815}
   - {fileID: 11283085}
   - {fileID: 1283962447}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 320290513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1378636735
 GameObject:
@@ -3249,6 +3187,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c921cc10d2df5f4dbd7026447652e0a, type: 3}
+--- !u!1 &1590743408
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1590743409}
+  m_Layer: 0
+  m_Name: EnemySpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1590743409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590743408}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 43.7, y: -0.00002, z: -11.62464}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1621329886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3824,8 +3793,7 @@ SceneRoots:
   - {fileID: 320290513}
   - {fileID: 617439425}
   - {fileID: 991918625}
-  - {fileID: 353418920}
   - {fileID: 503720935}
   - {fileID: 42431860}
   - {fileID: 1895076528}
-  - {fileID: 1372115266}
+  - {fileID: 1590743409}

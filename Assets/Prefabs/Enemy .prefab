@@ -33,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -13.85, y: 1.88, z: 0.34976}
-  m_LocalScale: {x: 2.7792146, y: 2.7792146, z: 2.7792146}
+  m_LocalScale: {x: 2.2829044, y: 2.2829044, z: 2.2829044}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -127,7 +127,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.50000006
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 6
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -151,13 +151,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seeker
   target: {fileID: 0}
-  viewDistance: 20
+  viewDistance: 50
   viewAngle: 100
   eyeHeight: 1.5
   patrolSpeed: 50
   chaseSpeed: 6
-  searchTime: 6
-  patrolRadius: 40
+  searchTime: 5.83
+  patrolRadius: 100
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
